@@ -7,17 +7,6 @@ import { HlmKbd } from '@spartan-ng/helm/kbd';
 import { HlmSpinner } from '@spartan-ng/helm/spinner';
 import { HlmTextarea } from '@spartan-ng/helm/textarea';
 
-/**
- * Angular port of the React <ChatComposer />.
- *
- * Usage:
- *   <app-chat-composer
- *     [disabled]="sending()"
- *     [streaming]="streaming()"
- *     (send)="onSend($event)"
- *     (stop)="onStop()"
- *   />
- */
 @Component({
   selector: 'app-chat-composer',
   imports: [NgIcon, HlmButtonImports, HlmKbd, HlmSpinner, HlmTextarea],

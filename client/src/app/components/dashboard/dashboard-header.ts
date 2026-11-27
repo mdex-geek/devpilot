@@ -144,6 +144,7 @@ export class DashboardHeaderComponent {
     { value: 'INDEXING', label: 'Indexing' },
     { value: 'PENDING', label: 'New' },
     { value: 'FAILED', label: 'Failed' },
+    { value: 'CANCELLED', label: 'Cancelled' },
   ];
 
   getInputValue(event: Event): string {

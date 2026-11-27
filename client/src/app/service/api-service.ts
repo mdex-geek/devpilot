@@ -50,6 +50,14 @@ export class ApiService {
     );
   }
 
+  cancelIndex(id: string): Observable<Repository> {
+    return this.http.post<Repository>(
+      this.url(`/api/repos/${encodeURIComponent(id)}/index/cancel`),
+      null,
+      this.creds,
+    );
+  }
+
   indexStatus(id: string): Observable<IndexStatusResponse> {
     return this.http.get<IndexStatusResponse>(
       this.url(`/api/repos/${encodeURIComponent(id)}/status`),

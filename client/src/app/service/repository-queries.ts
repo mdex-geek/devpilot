@@ -83,6 +83,29 @@ export function useStartIndexing() {
   }));
 }
 
+/** Cancel indexing and update the repository caches immediately. */
+export function useCancelIndexing() {
+  const api = inject(ApiService);
+  const queryClient = inject(QueryClient);
+
+  return injectMutation(() => ({
+    mutationFn: (repoId: string) => firstValueFrom(api.cancelIndex(repoId)),
+    onSuccess: (repo: Repository) => {
+      queryClient.setQueryData(queryKeys.repos.detail(repo.id), repo);
+      updateRepoInListCache(queryClient, repo);
+      queryClient.setQueryData(queryKeys.repos.status(repo.id), {
+        repositoryId: repo.id,
+        indexStatus: repo.indexStatus,
+        filesTotal: repo.filesTotal,
+        filesProcessed: repo.filesProcessed,
+        chunkCount: repo.chunkCount,
+        indexedAt: repo.indexedAt,
+        errorMessage: repo.errorMessage,
+      });
+    },
+  }));
+}
+
 /** Force refresh list from GitHub. */
 export function useRefreshRepos() {
   const api = inject(ApiService);

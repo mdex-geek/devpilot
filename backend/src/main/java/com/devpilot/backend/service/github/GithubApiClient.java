@@ -82,7 +82,10 @@ public class GithubApiClient {
         return String.valueOf(content);
     }
     private RestClient client(String accessToken) {
-        return restClientBuilder.baseUrl(BASE_URL).
+        // This builder is a Spring singleton. Clone it before adding per-user
+        // authorization headers so one user's token cannot leak into later
+        // requests (or accumulate as duplicate Authorization headers).
+        return restClientBuilder.clone().baseUrl(BASE_URL).
                 defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + accessToken).
                 defaultHeader(HttpHeaders.ACCEPT, "application/vnd.github+json").
                 defaultHeader("X-GitHub-Api-Version", "2022-11-28")

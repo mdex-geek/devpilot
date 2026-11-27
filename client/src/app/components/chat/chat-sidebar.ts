@@ -1,7 +1,7 @@
 import { Component, input, output, computed } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucidePlus, lucideRotateCcw } from '@ng-icons/lucide';
+import { lucideMessageSquare, lucidePlus, lucideRotateCcw } from '@ng-icons/lucide';
 
 import { HlmSeparator } from '@spartan-ng/helm/separator';
 import { HlmButton } from '@spartan-ng/helm/button';
@@ -13,7 +13,6 @@ import { injectChatSessions, injectCreateChatSession } from '../../service/chat-
 
 @Component({
   selector: 'app-chat-sidebar',
-  standalone: true,
   imports: [
     NgClass,
     DatePipe,
@@ -23,12 +22,17 @@ import { injectChatSessions, injectCreateChatSession } from '../../service/chat-
     HlmSkeletonImports,
     IndexStatusBadgeComponent,
   ],
-  providers: [provideIcons({ lucidePlus, lucideRotateCcw })],
+  providers: [provideIcons({ lucideMessageSquare, lucidePlus, lucideRotateCcw })],
   template: `
     <aside class="flex w-full flex-col border-b md:w-72 md:border-r md:border-b-0">
       <div class="space-y-3 p-4">
         <div class="space-y-1">
-          <p class="truncate text-sm font-medium">{{ repo().fullName }}</p>
+          <div class="flex items-center gap-2">
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <ng-icon name="lucideMessageSquare" class="size-4" />
+            </span>
+            <p class="truncate text-sm font-medium">{{ repo().fullName }}</p>
+          </div>
           <div class="flex flex-wrap items-center gap-2">
             <app-index-status-badge [status]="repo().indexStatus" />
             @if (repo().isPrivate) {
@@ -83,14 +87,24 @@ import { injectChatSessions, injectCreateChatSession } from '../../service/chat-
             @for (session of sessions; track session.id) {
               <button
                 type="button"
-                class="w-full rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-muted"
-                [ngClass]="sessionId() === session.id ? 'bg-muted' : ''"
+                class="flex w-full items-start gap-2 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-muted"
+                [ngClass]="
+                  sessionId() === session.id
+                    ? 'border border-border/70 bg-muted'
+                    : 'border border-transparent'
+                "
                 (click)="selectSession.emit(session.id)"
               >
-                <p class="truncate text-sm font-medium">{{ session.title }}</p>
-                <p class="text-xs text-muted-foreground">
-                  {{ session.createdAt | date: 'mediumDate' }}
-                </p>
+                <ng-icon
+                  name="lucideMessageSquare"
+                  class="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                />
+                <span class="min-w-0">
+                  <p class="truncate text-sm font-medium">{{ session.title }}</p>
+                  <p class="text-xs text-muted-foreground">
+                    {{ session.createdAt | date: 'mediumDate' }}
+                  </p>
+                </span>
               </button>
             }
 

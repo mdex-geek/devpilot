@@ -10,6 +10,8 @@ export function indexStatusLabel(status: IndexStatus): string {
       return 'Indexing';
     case 'FAILED':
       return 'Failed';
+    case 'CANCELLED':
+      return 'Cancelled';
     default:
       return 'Not indexed';
   }
@@ -51,6 +53,8 @@ export class IndexStatusBadgeComponent {
         return 'default';
       case 'FAILED':
         return 'destructive';
+      case 'CANCELLED':
+        return 'outline';
       case 'INDEXING':
         return 'secondary';
       default:

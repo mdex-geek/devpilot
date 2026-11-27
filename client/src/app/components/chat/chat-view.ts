@@ -1,7 +1,7 @@
 import { Component, computed, effect, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideArrowLeft } from '@ng-icons/lucide';
+import { lucideArrowLeft, lucideMessageSquare } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmSkeleton } from '@spartan-ng/helm/skeleton';
 import { AppShellComponent } from '../app-shell';
@@ -20,7 +20,6 @@ import {
 
 @Component({
   selector: 'app-chat-view',
-  standalone: true,
   imports: [
     RouterLink,
     NgIcon,
@@ -32,7 +31,7 @@ import {
     ChatComposerComponent,
     IndexingStateComponent,
   ],
-  providers: [provideIcons({ lucideArrowLeft })],
+  providers: [provideIcons({ lucideArrowLeft, lucideMessageSquare })],
   template: `
     @if (repoQuery.isPending()) {
       <app-shell title="Loading chat…">
@@ -62,14 +61,14 @@ import {
           Repos
         </a>
 
-        <div class="flex min-h-0 flex-1 flex-col md:flex-row">
+        <div class="flex h-[calc(100dvh-3.5rem)] min-h-0 flex-1 flex-col overflow-hidden md:flex-row">
           <app-chat-sidebar
             [repo]="sidebarRepo()!"
             [sessionId]="sessionId()"
             (selectSession)="selectedSessionId.set($event)"
           />
 
-          <section class="flex min-h-[70vh] min-w-0 flex-1 flex-col">
+          <section class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
             @if (!ready()) {
               <app-indexing-state [repo]="repo()!" [status]="statusQuery.data()" />
             } @else {

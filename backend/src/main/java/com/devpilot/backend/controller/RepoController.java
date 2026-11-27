@@ -53,4 +53,10 @@ public class RepoController {
         indexingService.indexAsync(id,userId);
         return ResponseEntity.status(HttpStatus.CREATED).body(repoService.toResponse(repo));
     }
+
+    @PostMapping("/{id}/index/cancel")
+    public RepositoryResponse cancelIndexing(@PathVariable UUID id) {
+        UUID userId = currentUser.require().getId();
+        return repoService.toResponse(indexingService.cancelIndexing(id, userId));
+    }
 }

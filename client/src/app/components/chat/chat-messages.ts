@@ -10,7 +10,6 @@ import { ChatMarkdownComponent } from './chat-markdown';
 
 @Component({
   selector: 'app-chat-messages',
-  standalone: true,
   imports: [
     NgClass,
     NgIcon,
@@ -28,7 +27,7 @@ import { ChatMarkdownComponent } from './chat-markdown';
         <hlm-skeleton class="h-24 w-3/4 rounded-3xl" />
       </div>
     } @else {
-      <div class="min-h-0 flex-1 overflow-y-auto scroll-smooth">
+      <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain scroll-smooth">
         <div class="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-6 sm:px-6">
           @if (messages().length === 0 && !streamText()) {
             <div class="mx-auto my-auto w-full max-w-xl rounded-2xl border border-dashed bg-card px-6 py-10 text-center shadow-sm sm:py-12">

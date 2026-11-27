@@ -3,7 +3,11 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideAlertCircle, lucideLoader2, lucideRotateCcw } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmProgressImports } from '@spartan-ng/helm/progress';
-import { useStartIndexing, getRepoProgress } from '../../service/repository-queries';
+import {
+  useStartIndexing,
+  useCancelIndexing,
+  getRepoProgress,
+} from '../../service/repository-queries';
 import { Repository, IndexStatusResponse } from '../../api';
 @Component({
   selector: 'app-indexing-state',
@@ -11,20 +15,22 @@ import { Repository, IndexStatusResponse } from '../../api';
   imports: [NgIcon, HlmButton, ...HlmProgressImports],
   providers: [provideIcons({ lucideAlertCircle, lucideLoader2, lucideRotateCcw })],
   template: `
-    @if (indexStatus() === 'FAILED') {
+    @if (indexStatus() === 'FAILED' || indexStatus() === 'CANCELLED') {
       <div class="flex h-full flex-col items-center justify-center gap-4 border-0 p-6 text-center">
         <div class="flex size-12 items-center justify-center rounded-full bg-destructive/10">
           <ng-icon name="lucideAlertCircle" class="size-6 text-destructive" />
         </div>
         <div class="space-y-1">
-          <h3 class="font-medium">Indexing failed</h3>
+          <h3 class="font-medium">
+            {{ indexStatus() === 'CANCELLED' ? 'Indexing cancelled' : 'Indexing failed' }}
+          </h3>
           <p class="max-w-sm text-sm text-muted-foreground">
             {{ errorMessage() || 'Something went wrong while indexing this repository.' }}
           </p>
         </div>
         <button hlmBtn (click)="retry()" [disabled]="startIndex.isPending()">
           <ng-icon name="lucideRotateCcw" class="mr-2 size-4" />
-          Retry indexing
+          {{ startIndex.isPending() ? 'Starting…' : 'Retry indexing' }}
         </button>
       </div>
     } @else {
@@ -49,6 +55,16 @@ import { Repository, IndexStatusResponse } from '../../api';
             You can leave this page open — chat unlocks when indexing finishes.
           </p>
         </div>
+        @if (indexStatus() === 'INDEXING') {
+          <button
+            hlmBtn
+            variant="outline"
+            (click)="cancelIndex.mutate(repo().id)"
+            [disabled]="cancelIndex.isPending()"
+          >
+            {{ cancelIndex.isPending() ? 'Stopping…' : 'Stop indexing' }}
+          </button>
+        }
       </div>
     }
   `,
@@ -58,6 +74,7 @@ export class IndexingStateComponent {
   status = input<IndexStatusResponse | undefined>(undefined);
 
   startIndex = useStartIndexing();
+  cancelIndex = useCancelIndexing();
 
   filesProcessed = computed(() => this.status()?.filesProcessed ?? this.repo().filesProcessed);
   filesTotal = computed(() => this.status()?.filesTotal ?? this.repo().filesTotal);

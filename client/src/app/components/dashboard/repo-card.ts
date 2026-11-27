@@ -12,7 +12,11 @@ import {
   lucideLoaderCircle,
 } from '@ng-icons/lucide';
 import { Repository } from '../../api';
-import { getRepoProgress, useStartIndexing } from '../../service/repository-queries';
+import {
+  getRepoProgress,
+  useCancelIndexing,
+  useStartIndexing,
+} from '../../service/repository-queries';
 import { IndexErrorAlertComponent } from './index-error-alert';
 import { LanguageBadgeComponent } from './language-badge';
 import { LanguageIconComponent } from '../language-icon';
@@ -133,6 +137,16 @@ import { IndexStatusBadgeComponent } from './repo-status';
           <span></span>
         }
         <div class="flex gap-2">
+          @if (repo().indexStatus === 'INDEXING') {
+            <button
+              type="button"
+              class="rounded-md border border-border px-3 py-2 text-sm text-muted-foreground hover:bg-muted"
+              [disabled]="cancelMutation.isPending()"
+              (click)="cancelMutation.mutate(repo().id)"
+            >
+              {{ cancelMutation.isPending() ? 'Stopping…' : 'Stop' }}
+            </button>
+          }
           @if (repo().indexStatus === 'READY') {
             <button
               type="button"
@@ -171,6 +185,7 @@ export class RepoCardComponent {
   readonly repo = input.required<Repository>();
   private readonly router = inject(Router);
   private readonly indexMutation = useStartIndexing();
+  readonly cancelMutation = useCancelIndexing();
 
   readonly isFailed = computed(() => this.repo().indexStatus === 'FAILED');
   readonly isIndexing = computed(

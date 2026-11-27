@@ -5,4 +5,5 @@ public enum IndexStatus {
     INDEXING,
     READY,
     FAILED,
+    CANCELLED,
 }

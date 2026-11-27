@@ -96,6 +96,9 @@ export function injectStreamChat(sessionId: Signal<string | null>) {
           queryClient.setQueryData<ChatMessage[]>(key, (prev) => [...(prev ?? []), message]);
           streamText.set('');
         },
+        onError: (error: Error) => {
+          toast.error('Message failed', { description: error.message });
+        },
       });
     } catch (err) {
       if ((err as Error).name === 'AbortError') return;
@@ -114,6 +117,7 @@ export function injectStreamChat(sessionId: Signal<string | null>) {
 
   function stop(): void {
     abort?.abort();
+    streamText.set('');
     streaming.set(false);
   }
 
